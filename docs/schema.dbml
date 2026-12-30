@@ -1,0 +1,36 @@
+﻿Table Users {
+  id uuid [pk]
+  email varchar [unique, not null]
+  password_hash varchar [not null]
+  full_name varchar [not null]
+  role varchar [not null, default: 'Member']
+  created_at timestamp
+}
+
+Table Projects {
+  id uuid [pk]
+  name varchar [not null]
+  description text
+  owner_id uuid [ref: > Users.id]
+  created_at timestamp
+}
+
+Table Tasks {
+  id uuid [pk]
+  title varchar [not null]
+  description text
+  status varchar [not null, default: 'Todo']
+  priority varchar [not null, default: 'Medium']
+  due_date timestamp
+  project_id uuid [ref: > Projects.id]
+  assignee_id uuid [ref: > Users.id]
+  created_at timestamp
+}
+
+Table Comments {
+  id uuid [pk]
+  content text [not null]
+  task_id uuid [ref: > Tasks.id]
+  user_id uuid [ref: > Users.id]
+  created_at timestamp
+}
