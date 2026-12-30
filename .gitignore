@@ -1,0 +1,8 @@
+﻿TaskTracker.API/bin/
+TaskTracker.API/obj/
+task-tracker-web/node_modules/
+task-tracker-web/dist/
+.vs/
+*.user
+.env
+.env.local
